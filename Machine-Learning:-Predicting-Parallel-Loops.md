@@ -13,22 +13,14 @@ A script describing the format of ML pipeline INI configuration file. If new pip
 
 **ml_pipeline.py**
 
-The file contains an implementation of the main ML pipeline functionality wrapped up into an MLPipeline class. Methods _run()_ and _predict()_ serve as an interface to the class. Before methods are called the class must be constructed with a set of arguments: _config_, _report_folder_, _train_features_, _test_features_, _train_labels_. The _run()_ method conducts preparatory data preprocessing, automatic feature selection, model (defined by the INI config file) hyper-parameter selection, model training. Separate _predict()_ method makes predictions for the test features and returns a dictionary with prediction results.    
+The file contains an implementation of the main ML pipeline functionality wrapped up into an MLPipeline class. Methods _run()_ and _predict()_ serve as an interface to the class. Before methods are called the class must be constructed with a set of arguments: _config_, _report_folder_, _train_features_, _test_features_, _train_labels_. The _run()_ method conducts preparatory data preprocessing, automatic feature selection, model (defined by the INI config file) hyper-parameter selection, model training. Separate _predict()_ method makes predictions for the test features and returns a dictionary with prediction results.
 
-A script describing the format of ML pipeline configuration file. If new pipeline stages or alternations to the methodology are required, the script must be modified in a proper way.
+There is a separate _report_results()_ procedure, which produces textual and graphic reports inside the specified report directory. Reports characterize different assistant schemes and provide predictive performance numbers for the model.        
 
-# Input data format
-The scripts are written in a way, so they expect the training and testing data to be provided in a certain format. Data must be arranged into a CSV table and provided to the script as an input argument.  
+**kfold_ml_pipeline.py**
 
-take training and testing data as an input CSV table, perform the task of ML model training     
+This script conducts a K-fold Cross-Validation on a provided train/test data set. The data set must be passed to the script as a single CSV table. The script repeatedly splits provided data set, instantiates objects of _MLPipeline_ class and uses the latter to run train/test pipeline and obtain results for a single data set split. Obtained results are stored in lists and averaged at the end to produce a final combined overall performance report.
 
-# Usage
+**tt_ml_pipeline.py**
 
-There are two main scripts located in  
-
-
-# Implementaion
-
-
-
-ML pipeline can be configured by editing INI configuration files located in _scripts/ml/config_ folder.
+Train/test (TT) ML framework. This file conducts a Leave-One-Out Cross-Validation (LOOCV) and reports on the results.
